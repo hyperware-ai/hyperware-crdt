@@ -1,0 +1,17 @@
+[package]
+name = "hyperware-crdt"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+default = []
+weak = []
+
+[dependencies]
+yrs = { version = "0.19", features = ["sync"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rmp-serde = "1.3"
+thiserror = "1.0"
+hyperware_process_lib = { git = "https://github.com/hyperware-ai/process_lib", features = ["hyperapp"], rev = "4beff93" }
+base64 = "0.22"
