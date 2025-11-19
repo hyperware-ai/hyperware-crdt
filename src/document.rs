@@ -1,10 +1,10 @@
 use std::marker::PhantomData;
 
-use serde::{de::DeserializeOwned, Serialize};
+use serde::{Serialize, de::DeserializeOwned};
 use thiserror::Error;
 use yrs::{
-    updates::decoder::Decode, Doc, ReadTxn, StateVector, Transact, Transaction, TransactionMut,
-    Update, WriteTxn,
+    Doc, ReadTxn, StateVector, Transact, Transaction, TransactionMut, Update, WriteTxn,
+    updates::decoder::Decode,
 };
 
 use crate::codec::{CodecError, StateCodec, StructCodec};

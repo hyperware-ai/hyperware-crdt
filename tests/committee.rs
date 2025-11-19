@@ -1,5 +1,5 @@
 use hyperware_crdt::{
-    apply_update_message, prepare_broadcast, CommitteeDoc, CommitteeError, PeerRole,
+    CommitteeDoc, CommitteeError, PeerRole, apply_update_message, prepare_broadcast,
 };
 use hyperware_process_lib::Address;
 use serde::{Deserialize, Serialize};

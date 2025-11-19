@@ -1,8 +1,8 @@
 use hyperware_process_lib::{
-    hyperapp::{send_rmp, AppSendError},
     Address, Request,
+    hyperapp::{AppSendError, send_rmp},
 };
-use serde::{de::DeserializeOwned, Deserialize, Serialize};
+use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use thiserror::Error;
 
 use crate::{

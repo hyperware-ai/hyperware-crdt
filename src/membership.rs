@@ -1,8 +1,8 @@
 use hyperware_process_lib::Address;
-use serde::{de::DeserializeOwned, Serialize};
+use serde::{Serialize, de::DeserializeOwned};
 use yrs::{
-    types::array::{Array, ArrayRef},
     Any, Out, ReadTxn, TransactionMut, WriteTxn,
+    types::array::{Array, ArrayRef},
 };
 
 use crate::{

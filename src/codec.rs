@@ -1,14 +1,14 @@
 use std::{collections::HashSet, marker::PhantomData};
 
-use base64::engine::general_purpose::STANDARD as BASE64;
 use base64::Engine;
-use serde::{de::DeserializeOwned, Serialize};
+use base64::engine::general_purpose::STANDARD as BASE64;
+use serde::{Serialize, de::DeserializeOwned};
 use serde_json::{Map as JsonMap, Value as JsonValue};
 use thiserror::Error;
 use yrs::{
-    types::{array::ArrayRef, map::MapRef},
     Any, Array, ArrayPrelim, GetString, In, Map, MapPrelim, Out, ReadTxn, Transaction,
     TransactionMut, WriteTxn,
+    types::{array::ArrayRef, map::MapRef},
 };
 
 /// Errors that can occur while translating state to or from the underlying CRDT.
@@ -240,7 +240,7 @@ fn json_to_in(value: &JsonValue) -> Result<In, CodecError> {
             _ => {
                 return Err(CodecError::UnsupportedValue(format!(
                     "unsupported number: {num}"
-                )))
+                )));
             }
         },
         JsonValue::String(s) => In::from(s.as_str()),

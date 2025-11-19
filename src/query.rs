@@ -1,6 +1,6 @@
 use std::sync::{Arc, Mutex};
 
-use serde::{de::DeserializeOwned, Serialize};
+use serde::{Serialize, de::DeserializeOwned};
 use yrs::Subscription;
 
 use crate::{
