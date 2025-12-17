@@ -94,8 +94,16 @@ where
     /// Passing `None` yields an update containing the entire document.
     pub fn encode_update_since(&self, sv: Option<&StateVector>) -> Vec<u8> {
         let txn = self.doc.transact();
-        let remote_sv = sv.cloned().unwrap_or_default();
-        txn.encode_state_as_update_v1(&remote_sv)
+        if let Some(remote_sv) = sv {
+            // If the caller's state vector already matches, avoid sending an
+            // update that only contains an empty header.
+            if txn.state_vector() == *remote_sv {
+                return Vec::new();
+            }
+            txn.encode_state_as_update_v1(remote_sv)
+        } else {
+            txn.encode_state_as_update_v1(&StateVector::default())
+        }
     }
 
     /// Return the current state vector for incremental sync requests.

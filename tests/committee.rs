@@ -152,6 +152,18 @@ fn bootstrap_new_peer_requires_snapshot_then_diffs() {
 }
 
 #[test]
+fn empty_payload_when_vectors_match() {
+    let doc = CommitteeDoc::new("docs", sample_state()).unwrap();
+    let sv = doc.state_vector();
+
+    let full = doc.encode_update_since(None);
+    assert!(!full.is_empty(), "full snapshot must carry data");
+
+    let diff = doc.encode_update_since(Some(&sv));
+    assert!(diff.is_empty(), "expected empty payload when already in sync");
+}
+
+#[test]
 fn rejects_integers_larger_than_safe_range() {
     let doc = CommitteeDoc::new("docs", sample_state()).unwrap();
     let mut state = doc.read_state().unwrap();
