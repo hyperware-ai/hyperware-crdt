@@ -19,8 +19,8 @@ pub use codec::{StateCodec, StructCodec};
 pub use document::{CommitteeDoc, CommitteeError};
 pub use membership::{CommitteeMembership, PeerRole};
 pub use net::{
-    apply_update_message, decode_inbound_message, prepare_broadcast, CommitteeBroadcast,
-    CommitteeInboundMessage, CommitteeOutboundEnvelope, CommitteeUpdate, NetError,
+    CommitteeBroadcast, CommitteeInboundMessage, CommitteeOutboundEnvelope, CommitteeUpdate,
+    NetError, apply_update_message, decode_inbound_message, prepare_broadcast,
 };
 pub use query::{ObservationHandle, QueryHandle};
 
@@ -28,7 +28,7 @@ pub use query::{ObservationHandle, QueryHandle};
 /// directly for the common surface area.
 pub mod yrs {
     pub use yrs::{
-        updates::{decoder::Decode, encoder::Encode},
         Doc, StateVector, Transact, Transaction, TransactionMut, Update,
+        updates::{decoder::Decode, encoder::Encode},
     };
 }

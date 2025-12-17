@@ -1,4 +1,4 @@
-use hyperware_crdt::{apply_update_message, prepare_broadcast, CommitteeDoc, PeerRole};
+use hyperware_crdt::{CommitteeDoc, PeerRole, apply_update_message, prepare_broadcast};
 use hyperware_process_lib::Address;
 use serde::{Deserialize, Serialize};
 

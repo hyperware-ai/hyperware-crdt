@@ -1,5 +1,5 @@
 use hyperware_crdt::{
-    apply_update_message, prepare_broadcast, CommitteeDoc, CommitteeError, PeerRole,
+    CommitteeDoc, CommitteeError, PeerRole, apply_update_message, prepare_broadcast,
 };
 use hyperware_process_lib::Address;
 use serde::{Deserialize, Serialize};
@@ -149,6 +149,18 @@ fn bootstrap_new_peer_requires_snapshot_then_diffs() {
     );
     doc_b.apply_update(&catch_up).unwrap();
     assert_eq!(doc_b.read_state().unwrap(), next);
+}
+
+#[test]
+fn empty_payload_when_vectors_match() {
+    let doc = CommitteeDoc::new("docs", sample_state()).unwrap();
+    let sv = doc.state_vector();
+
+    let full = doc.encode_update_since(None);
+    assert!(!full.is_empty(), "full snapshot must carry data");
+
+    let diff = doc.encode_update_since(Some(&sv));
+    assert!(diff.is_empty(), "expected empty payload when already in sync");
 }
 
 #[test]
